@@ -54,6 +54,12 @@ target_compile_options(turtle_core PRIVATE
     $<$<CXX_COMPILER_ID:MSVC>:/W4 /O2>
 )
 
+if(TURTLE_USE_GGML)
+    target_include_directories(turtle_core PUBLIC ${GGML_SOURCE_DIR})
+    target_compile_definitions(turtle_core PUBLIC TURTLE_USE_GGML)
+    target_link_libraries(turtle_core PUBLIC ggml)
+endif()
+
 # ── Renderer library (sokol) ──────────────────────────────────────────────────
 add_library(turtle_render STATIC
     src/render/sokol_renderer.cpp
